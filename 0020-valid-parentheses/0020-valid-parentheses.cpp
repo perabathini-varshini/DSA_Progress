@@ -1,24 +1,18 @@
 class Solution {
 public:
     bool isValid(string s) {
+        stack<char>st;
         int n = s.size();
-        while(true) {
-            bool found = false;
-            for(int i = 0; i < n-1; i++) {
-                if((s[i] == '(' && s[i+1] == ')') ||
-                   (s[i] == '{' && s[i+1] == '}') ||
-                   (s[i] == '[' && s[i+1] == ']')) {
-                    s.erase(i, 2);
-                    found = true;
-                    break;
-                }
+        for(int i=0; i<n; i++){
+            if(s[i] == '(' || s[i] == '[' || s[i] == '{') st.push(s[i]);
+            else{
+                if(st.empty() == true) return false;
+                if(st.top() == '(' && s[i] == ')') st.pop();
+                else if(st.top() == '[' && s[i] == ']') st.pop();
+                else if(st.top() == '{' && s[i] == '}') st.pop();
+                else return false;
             }
-            if(found == false)
-                break;
         }
-        if(s.size() == 0)
-            return true;
-        else
-            return false;
+        return st.empty() == true;
     }
 };
